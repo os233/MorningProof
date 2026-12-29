@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "input_sha256": "1ca65b47edd5107f05f1698f4480f69b7cdf2ed7c43f9a294c355999f4f34c0f",
+  "events": 21,
+  "gap_seconds": 120,
+  "clock_tolerance_ms": 5000,
+  "scope": "offline records only; no independent provenance verification",
+  "runs": [
+    {
+      "host": "demo",
+      "run": "build",
+      "status": "receipt_matched",
+      "reason": "Terminal success and candidate-bound passing review claims agree; provenance not independently verified.",
+      "candidates": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "boots": [
+        "boot1"
+      ],
+      "event_count": 4,
+      "witnesses": [
+        {
+          "line": 1,
+          "stream": "build-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:00:00+00:00",
+          "mono_ms": 0,
+          "kind": "start"
+        },
+        {
+          "line": 3,
+          "stream": "build-worker",
+          "seq": 3,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:01:00+00:00",
+          "mono_ms": 60000,
+          "kind": "finish"
+        },
+        {
+          "line": 4,
+          "stream": "build-review",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:01:05+00:00",
+          "mono_ms": 65000,
+          "kind": "review"
+        }
+      ],
+      "review_references": [
+        {
+          "line": 4,
+          "verdict": "passed",
+          "evidence_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ]
+    },
+    {
+      "host": "demo",
+      "run": "claim-only",
+      "status": "reported_done",
+      "reason": "Terminal success was reported, but no matching review receipt.",
+      "candidates": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "boots": [
+        "boot1"
+      ],
+      "event_count": 2,
+      "witnesses": [
+        {
+          "line": 11,
+          "stream": "claim-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:08:20+00:00",
+          "mono_ms": 500000,
+          "kind": "start"
+        },
+        {
+          "line": 12,
+          "stream": "claim-worker",
+          "seq": 2,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:09:10+00:00",
+          "mono_ms": 550000,
+          "kind": "finish"
+        }
+      ],
+      "review_references": []
+    },
+    {
+      "host": "demo",
+      "run": "clock",
+      "status": "unknown",
+      "reason": "Missing start or terminal record.",
+      "candidates": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "boots": [
+        "boot1"
+      ],
+      "event_count": 2,
+      "witnesses": [
+        {
+          "line": 9,
+          "stream": "clock-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:03:20+00:00",
+          "mono_ms": 200000,
+          "kind": "start"
+        }
+      ],
+      "review_references": []
+    },
+    {
+      "host": "demo",
+      "run": "failed",
+      "status": "reported_failed",
+      "reason": "Input contains a terminal failure record.",
+      "candidates": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "boots": [
+        "boot1"
+      ],
+      "event_count": 2,
+      "witnesses": [
+        {
+          "line": 13,
+          "stream": "failed-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:10:00+00:00",
+          "mono_ms": 600000,
+          "kind": "start"
+        },
+        {
+          "line": 14,
+          "stream": "failed-worker",
+          "seq": 2,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:10:30+00:00",
+          "mono_ms": 630000,
+          "kind": "fail"
+        }
+      ],
+      "review_references": []
+    },
+    {
+      "host": "demo",
+      "run": "gap",
+      "status": "unknown",
+      "reason": "Missing start or terminal record.",
+      "candidates": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "boots": [
+        "boot1"
+      ],
+      "event_count": 2,
+      "witnesses": [
+        {
+          "line": 18,
+          "stream": "gap-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:11:40+00:00",
+          "mono_ms": 700000,
+          "kind": "start"
+        }
+      ],
+      "review_references": []
+    },
+    {
+      "host": "demo",
+      "run": "overnight",
+      "status": "unknown",
+      "reason": "Missing start or terminal record.",
+      "candidates": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "boots": [
+        "boot1"
+      ],
+      "event_count": 2,
+      "witnesses": [
+        {
+          "line": 5,
+          "stream": "sleep-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:01:40+00:00",
+          "mono_ms": 100000,
+          "kind": "start"
+        }
+      ],
+      "review_references": []
+    },
+    {
+      "host": "demo",
+      "run": "reboot",
+      "status": "unknown",
+      "reason": "Start and terminal cannot be reliably ordered in the same boot/stream.",
+      "candidates": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "boots": [
+        "boot1",
+        "boot2"
+      ],
+      "event_count": 2,
+      "witnesses": [
+        {
+          "line": 20,
+          "stream": "reboot-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:18:20+00:00",
+          "mono_ms": 1100000,
+          "kind": "start"
+        },
+        {
+          "line": 21,
+          "stream": "reboot-worker",
+          "seq": 1,
+          "boot": "boot2",
+          "wall_utc": "2026-12-30T00:21:40+00:00",
+          "mono_ms": 12,
+          "kind": "finish"
+        }
+      ],
+      "review_references": []
+    },
+    {
+      "host": "demo",
+      "run": "wrong-version",
+      "status": "conflict",
+      "reason": "Conflicting stream, candidate, start or terminal evidence.",
+      "candidates": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "boots": [
+        "boot1"
+      ],
+      "event_count": 3,
+      "witnesses": [
+        {
+          "line": 15,
+          "stream": "wrong-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:10:50+00:00",
+          "mono_ms": 650000,
+          "kind": "start"
+        },
+        {
+          "line": 16,
+          "stream": "wrong-worker",
+          "seq": 2,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:11:20+00:00",
+          "mono_ms": 680000,
+          "kind": "finish"
+        },
+        {
+          "line": 17,
+          "stream": "wrong-review",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:11:25+00:00",
+          "mono_ms": 685000,
+          "kind": "review"
+        }
+      ],
+      "review_references": [
+        {
+          "line": 17,
+          "verdict": "passed",
+          "evidence_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "kind": "clock_disagreement",
+      "severity": "uncertain",
+      "host": "demo",
+      "run": "clock",
+      "detail": "Wall and monotonic elapsed times differ; sleep or clock correction is possible, not proven.",
+      "witnesses": [
+        {
+          "line": 9,
+          "stream": "clock-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:03:20+00:00",
+          "mono_ms": 200000,
+          "kind": "start"
+        },
+        {
+          "line": 10,
+          "stream": "clock-worker",
+          "seq": 2,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:03:10+00:00",
+          "mono_ms": 230000,
+          "kind": "heartbeat"
+        }
+      ],
+      "wall_ms": -10000,
+      "monotonic_ms": 30000,
+      "difference_ms": -40000
+    },
+    {
+      "kind": "recorded_sleep_interval",
+      "severity": "observed",
+      "host": "demo",
+      "run": null,
+      "detail": "Input contains a paired sleep/wake interval; it does not establish causation.",
+      "witnesses": [
+        {
+          "line": 7,
+          "stream": "power",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:01:50+00:00",
+          "mono_ms": 110000,
+          "kind": "sleep"
+        },
+        {
+          "line": 8,
+          "stream": "power",
+          "seq": 2,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:06:50+00:00",
+          "mono_ms": 410000,
+          "kind": "wake"
+        }
+      ],
+      "wall_ms": 300000
+    },
+    {
+      "kind": "heartbeat_gap",
+      "severity": "uncertain",
+      "host": "demo",
+      "run": "gap",
+      "detail": "No reliable overlapping power witness; cause is unknown.",
+      "witnesses": [
+        {
+          "line": 18,
+          "stream": "gap-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:11:40+00:00",
+          "mono_ms": 700000,
+          "kind": "start"
+        },
+        {
+          "line": 19,
+          "stream": "gap-worker",
+          "seq": 2,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:16:40+00:00",
+          "mono_ms": 1000000,
+          "kind": "heartbeat"
+        }
+      ],
+      "wall_ms": 300000,
+      "monotonic_ms": 300000
+    },
+    {
+      "kind": "heartbeat_gap_sleep_overlap",
+      "severity": "uncertain",
+      "host": "demo",
+      "run": "overnight",
+      "detail": "Recorded sleep/wake overlaps the gap; causation not established.",
+      "witnesses": [
+        {
+          "line": 5,
+          "stream": "sleep-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:01:40+00:00",
+          "mono_ms": 100000,
+          "kind": "start"
+        },
+        {
+          "line": 6,
+          "stream": "sleep-worker",
+          "seq": 2,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:07:00+00:00",
+          "mono_ms": 420000,
+          "kind": "heartbeat"
+        },
+        {
+          "line": 7,
+          "stream": "power",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:01:50+00:00",
+          "mono_ms": 110000,
+          "kind": "sleep"
+        },
+        {
+          "line": 8,
+          "stream": "power",
+          "seq": 2,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:06:50+00:00",
+          "mono_ms": 410000,
+          "kind": "wake"
+        }
+      ],
+      "wall_ms": 320000,
+      "monotonic_ms": 320000
+    },
+    {
+      "kind": "boot_boundary",
+      "severity": "uncertain",
+      "host": "demo",
+      "run": "reboot",
+      "detail": "Run spans boot IDs; no monotonic delta across boots.",
+      "witnesses": [
+        {
+          "line": 20,
+          "stream": "reboot-worker",
+          "seq": 1,
+          "boot": "boot1",
+          "wall_utc": "2026-12-30T00:18:20+00:00",
+          "mono_ms": 1100000,
+          "kind": "start"
+        },
+        {
+          "line": 21,
+          "stream": "reboot-worker",
+          "seq": 1,
+          "boot": "boot2",
+          "wall_utc": "2026-12-30T00:21:40+00:00",
+          "mono_ms": 12,
+          "kind": "finish"
+        }
+      ],
+      "boots": [
+        "boot1",
+        "boot2"
+      ]
+    }
+  ]
+}
